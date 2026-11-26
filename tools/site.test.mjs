@@ -56,8 +56,8 @@ test('anclas: todo href="#x" tiene un id x', () => {
 });
 
 test("index carga i18n.js antes que main.js", () => {
-  const i = html.indexOf('src="js/i18n.js"');
-  assert.ok(i > -1 && i < html.indexOf('src="js/main.js"'));
+  const i = html.search(/src="js\/i18n\.js[?"]/);
+  assert.ok(i > -1 && i < html.search(/src="js\/main\.js[?"]/));
 });
 
 test("fuentes: Inter Tight sí, Source Serif no", () => {
@@ -176,4 +176,13 @@ test("caso: 'antes' del rearmado no afirma una frecuencia no publicada", () => {
   const { es, en } = loadI18n();
   assert.equal(es["case.r2_before"], "Necesario");
   assert.equal(en["case.r2_before"], "Required");
+});
+
+test("caché: CSS y JS locales llevan la misma ?v= en index y demo", () => {
+  const refs = [html, read("demo.html")].flatMap((src) =>
+    [...src.matchAll(/(?:href|src)="((?:css|js)\/[^"]+)"/g)].map((m) => m[1]));
+  assert.ok(refs.length >= 4, "no encontré los assets");
+  const versions = new Set(refs.map((r) => r.match(/\?v=([\w-]+)$/)?.[1]));
+  assert.ok(!versions.has(undefined), `sin ?v=: ${refs.filter((r) => !/\?v=/.test(r)).join(", ")}`);
+  assert.equal(versions.size, 1, `versiones distintas: ${[...versions]}`);
 });
