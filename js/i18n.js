@@ -146,6 +146,19 @@ window.ISPL_I18N = {
     "modal.err_origin": "El servidor no permite el origen de esta página.",
     "modal.err_notfound": "El formulario apunta a una URL incorrecta del servidor (falta /api/send).",
 
+    "metrics.v1": "76 s",
+    "metrics.l1": "plan diario de carga, antes 2 h",
+    "metrics.v2": "99,1 %",
+    "metrics.l2": "ocupación promedio de camiones",
+    "metrics.v3": "7 h",
+    "metrics.l3": "de anticipación ante faltantes en depósito",
+    "metrics.v4": "+15 años",
+    "metrics.l4": "de investigación operativa aplicada",
+    "metrics.trust": "Respaldo institucional",
+    "metrics.ipqa_alt": "Logo del IPQA",
+    "metrics.unc": "Universidad Nacional de Córdoba",
+    "metrics.label": "Resultados",
+
     "footer.tag": "Ingeniería de Sistemas de Procesos y Logística",
     "footer.rights": "Todos los derechos reservados."
   },
@@ -296,6 +309,19 @@ window.ISPL_I18N = {
     "modal.err_input": "Please review the form fields and try again.",
     "modal.err_origin": "The server doesn't allow this page's origin.",
     "modal.err_notfound": "The form is pointing to a wrong server URL (missing /api/send).",
+
+    "metrics.v1": "76 s",
+    "metrics.l1": "daily load plan, down from 2 h",
+    "metrics.v2": "99.1%",
+    "metrics.l2": "average truck utilization",
+    "metrics.v3": "7 h",
+    "metrics.l3": "early warning of warehouse shortages",
+    "metrics.v4": "15+ years",
+    "metrics.l4": "of applied operations research",
+    "metrics.trust": "Institutional backing",
+    "metrics.ipqa_alt": "IPQA logo",
+    "metrics.unc": "National University of Córdoba",
+    "metrics.label": "Results",
 
     "footer.tag": "Process Systems and Logistics Engineering",
     "footer.rights": "All rights reserved."

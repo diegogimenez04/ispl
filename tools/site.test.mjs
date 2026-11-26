@@ -94,3 +94,21 @@ const reducedMotionCss = () =>
 test("hero: animación de red apagada con reduced-motion", () => {
   assert.match(reducedMotionCss(), /\.hero-network[^{]*\{[^}]*animation:\s*none/);
 });
+
+test("métricas: 4 cifras con valor y etiqueta traducibles", () => {
+  const m = section("resultados");
+  assert.equal((m.match(/class="metric"/g) || []).length, 4);
+  for (let i = 1; i <= 4; i++) {
+    assert.ok(m.includes(`data-i18n="metrics.v${i}"`), `v${i}`);
+    assert.ok(m.includes(`data-i18n="metrics.l${i}"`), `l${i}`);
+  }
+});
+
+test("métricas: valores ES son los publicados", () => {
+  const { es } = loadI18n();
+  assert.deepEqual([1, 2, 3, 4].map((i) => es[`metrics.v${i}`]), ["76 s", "99,1 %", "7 h", "+15 años"]);
+});
+
+test("métricas: logo IPQA con alt", () => {
+  assert.match(section("resultados"), /<img[^>]*ipqa-dark-crop\.png[^>]*(alt|data-i18n-alt)=/);
+});

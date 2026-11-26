@@ -1726,3 +1726,75 @@ body.modal-open {
   box-shadow: var(--shadow-sm);
   background: var(--slate-900);
 }
+
+/* ---------- Métricas y respaldo ---------- */
+
+.metrics-strip {
+  padding-block: 3rem 2.5rem;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--blue-600);
+}
+
+.metric-value {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--slate-900);
+}
+
+.metric-label {
+  font-size: 0.9rem;
+  color: var(--slate-600);
+}
+
+.trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 2.25rem;
+  color: var(--slate-500);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.trust-row img {
+  height: 1.6rem;
+  width: auto;
+  opacity: 0.75;
+}
+
+.trust-label {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+}
+
+.trust-name + .trust-name::before,
+.trust-row img + .trust-name::before {
+  content: "·";
+  margin-right: 1.5rem;
+  color: var(--slate-200);
+}
+
+@media (max-width: 860px) {
+  .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
