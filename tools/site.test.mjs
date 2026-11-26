@@ -1,0 +1,61 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import vm from "node:vm";
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+export const read = (p) => readFileSync(root + p, "utf8");
+const html = read("index.html");
+const css = read("css/styles.css");
+
+function loadI18n() {
+  assert.ok(existsSync(root + "js/i18n.js"), "falta js/i18n.js");
+  const ctx = vm.createContext({ window: {} });
+  vm.runInContext(read("js/i18n.js"), ctx);
+  return ctx.window.ISPL_I18N;
+}
+
+function keysIn(src) {
+  const keys = new Set();
+  for (const [, k] of src.matchAll(/data-i18n(?:-ph|-alt|-aria)?="([^"]+)"/g)) keys.add(k);
+  return keys;
+}
+
+// HTML desde id="<id>" hasta el </section> que cierra ese elemento.
+function section(id) {
+  const start = html.lastIndexOf("<", html.indexOf(`id="${id}"`));
+  assert.ok(start >= 0 && html.includes(`id="${id}"`), `no existe #${id}`);
+  const re = /<\/?section\b/g;
+  re.lastIndex = start;
+  let depth = 0, m;
+  while ((m = re.exec(html))) {
+    depth += m[0] === "<section" ? 1 : -1;
+    if (depth === 0) return html.slice(start, m.index + "</section>".length);
+  }
+  return html.slice(start);
+}
+
+test("i18n: es y en tienen las mismas claves", () => {
+  const { es, en } = loadI18n();
+  assert.deepEqual(Object.keys(en).sort(), Object.keys(es).sort());
+});
+
+test("i18n: claves de index.html existen en es y en", () => {
+  const { es, en } = loadI18n();
+  for (const k of keysIn(html)) {
+    assert.ok(k in es, `falta es:${k}`);
+    assert.ok(k in en, `falta en:${k}`);
+  }
+});
+
+test('anclas: todo href="#x" tiene un id x', () => {
+  for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) {
+    assert.match(html, new RegExp(`id="${id}"`), `#${id}`);
+  }
+});
+
+test("index carga i18n.js antes que main.js", () => {
+  const i = html.indexOf('src="js/i18n.js"');
+  assert.ok(i > -1 && i < html.indexOf('src="js/main.js"'));
+});

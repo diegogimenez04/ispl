@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "serve": "node tools/serve.mjs 8080",
-    "worker": "npm --prefix worker run dev"
+    "worker": "npm --prefix worker run dev",
+    "test": "node --test tools/"
   }
 }
