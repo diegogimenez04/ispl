@@ -112,3 +112,10 @@ test("métricas: valores ES son los publicados", () => {
 test("métricas: logo IPQA con alt", () => {
   assert.match(section("resultados"), /<img[^>]*ipqa-dark-crop\.png[^>]*(alt|data-i18n-alt)=/);
 });
+
+test("proceso: 4 pasos en lista ordenada", () => {
+  const s = section("como-trabajamos");
+  assert.match(s, /<ol class="process-steps"/);
+  assert.equal((s.match(/<li\b/g) || []).length, 4);
+  for (let i = 1; i <= 4; i++) assert.ok(s.includes(`data-i18n="process.s${i}_t"`), `s${i}_t`);
+});

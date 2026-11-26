@@ -159,6 +159,17 @@ window.ISPL_I18N = {
     "metrics.unc": "Universidad Nacional de Córdoba",
     "metrics.label": "Resultados",
 
+    "process.label": "Cómo trabajamos",
+    "process.title": "De la necesidad a la herramienta en uso",
+    "process.s1_t": "Entendemos el problema",
+    "process.s1_d": "Relevamos el proceso, sus restricciones y qué decisión hay que mejorar.",
+    "process.s2_t": "Lo modelamos",
+    "process.s2_d": "Formulamos un modelo matemático que representa la operación y permite evaluar alternativas.",
+    "process.s3_t": "Validamos con tus datos",
+    "process.s3_d": "Probamos el modelo sobre casos reales y ajustamos hasta que el plan sea ejecutable.",
+    "process.s4_t": "Integramos la herramienta",
+    "process.s4_d": "Entregamos una solución open source, local o en la nube, conectada a tus sistemas.",
+
     "footer.tag": "Ingeniería de Sistemas de Procesos y Logística",
     "footer.rights": "Todos los derechos reservados."
   },
@@ -322,6 +333,17 @@ window.ISPL_I18N = {
     "metrics.ipqa_alt": "IPQA logo",
     "metrics.unc": "National University of Córdoba",
     "metrics.label": "Results",
+
+    "process.label": "How we work",
+    "process.title": "From need to tool in use",
+    "process.s1_t": "Understand the problem",
+    "process.s1_d": "We map the process, its constraints and the decision to improve.",
+    "process.s2_t": "Model it",
+    "process.s2_d": "We build a mathematical model of the operation to evaluate alternatives.",
+    "process.s3_t": "Validate with your data",
+    "process.s3_d": "We test the model on real cases and refine it until the plan is executable.",
+    "process.s4_t": "Integrate the tool",
+    "process.s4_d": "We deliver an open-source solution, on-premise or cloud, connected to your systems.",
 
     "footer.tag": "Process Systems and Logistics Engineering",
     "footer.rights": "All rights reserved."
