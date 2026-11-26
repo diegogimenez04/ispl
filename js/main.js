@@ -140,7 +140,12 @@
   /* ---------- Demos: reproducir al entrar en pantalla ---------- */
 
   var demoVideos = document.querySelectorAll(".video-item video, .hero-window video");
-  if (demoVideos.length) {
+  // Con movimiento reducido no se reproducen solos: queda el poster.
+  var reduceMotionVideos = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotionVideos) {
+    demoVideos.forEach(function (video) { video.controls = true; });
+  }
+  if (demoVideos.length && !reduceMotionVideos) {
     demoVideos.forEach(function (video) {
       video.muted = true;
     });

@@ -164,3 +164,16 @@ test("industria: en ≤480 px una columna (la regla gana a la de ≤860 px)", ()
   assert.ok(one > -1 && two > -1, "faltan las reglas");
   assert.ok(one > two, "la regla de 480 px está antes que la de 860 px y pierde");
 });
+
+test("videos: no se reproducen solos con reduced-motion", () => {
+  const js = read("js/main.js");
+  const block = js.slice(js.indexOf("demoVideos"), js.indexOf("demoVideos") + 1500);
+  assert.match(block, /prefers-reduced-motion: reduce/);
+  assert.match(block, /\.controls = true/, "sin autoplay tienen que quedar controles para reproducir a mano");
+});
+
+test("caso: 'antes' del rearmado no afirma una frecuencia no publicada", () => {
+  const { es, en } = loadI18n();
+  assert.equal(es["case.r2_before"], "Necesario");
+  assert.equal(en["case.r2_before"], "Required");
+});
