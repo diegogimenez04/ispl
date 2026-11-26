@@ -706,13 +706,6 @@ a {
   border: 0;
 }
 
-@media (max-width: 480px) {
-  .industry-project-grid,
-  .industry-project-grid-production {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* ---------- About ---------- */
 
 .about-grid {
@@ -1828,4 +1821,12 @@ body.modal-open {
   .trust-name + .trust-name::before,
   .trust-row img + .trust-name::before { content: none; }
   .trust-label { flex-basis: 100%; }
+}
+
+/* Va al final: tiene que ganarle a la regla de 2 columnas de ≤860 px. */
+@media (max-width: 480px) {
+  .industry-project-grid,
+  .industry-project-grid-production {
+    grid-template-columns: 1fr;
+  }
 }

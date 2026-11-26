@@ -149,3 +149,18 @@ test("bento: primera capacidad destacada", () => {
   const first = html.match(/<article class="capability-card[^"]*"/)?.[0] ?? "";
   assert.match(first, /capability-card--wide/);
 });
+
+test("industria: en ≤480 px una columna (la regla gana a la de ≤860 px)", () => {
+  const mediaBlocks = [...css.matchAll(/@media \(max-width: (\d+)px\)\s*\{([\s\S]*?)\n\}/g)];
+  const lastFor = (w, cols) => {
+    let at = -1;
+    for (const m of mediaBlocks) {
+      if (m[1] === w && /\.industry-project-grid[\s\S]*?grid-template-columns:\s*/.test(m[2]) && m[2].includes(cols)) at = m.index;
+    }
+    return at;
+  };
+  const one = lastFor("480", "grid-template-columns: 1fr;");
+  const two = lastFor("860", "repeat(2, minmax(0, 1fr))");
+  assert.ok(one > -1 && two > -1, "faltan las reglas");
+  assert.ok(one > two, "la regla de 480 px está antes que la de 860 px y pierde");
+});
