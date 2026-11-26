@@ -119,3 +119,12 @@ test("proceso: 4 pasos en lista ordenada", () => {
   assert.equal((s.match(/<li\b/g) || []).length, 4);
   for (let i = 1; i <= 4; i++) assert.ok(s.includes(`data-i18n="process.s${i}_t"`), `s${i}_t`);
 });
+
+test("caso: tabla antes/después y link a la demo", () => {
+  const s = section("proyectos-industria");
+  assert.match(s, /class="case-featured"/);
+  const tbody = s.match(/<tbody>([\s\S]*?)<\/tbody>/)?.[1] ?? "";
+  assert.equal((tbody.match(/<tr\b/g) || []).length, 3);
+  assert.match(s, /href="demo\.html#carga"/);
+  assert.ok(loadI18n().es["case.title"].includes("76 segundos"));
+});
