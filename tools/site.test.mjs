@@ -128,3 +128,11 @@ test("caso: tabla antes/después y link a la demo", () => {
   assert.match(s, /href="demo\.html#carga"/);
   assert.ok(loadI18n().es["case.title"].includes("76 segundos"));
 });
+
+test("sin carrusel: no quedan restos en html, js ni css", () => {
+  const js = read("js/main.js");
+  assert.doesNotMatch(html, /portfolio-carousel|data-portfolio/);
+  assert.doesNotMatch(js, /portfolio/i);
+  assert.doesNotMatch(css, /\.portfolio-/);
+  assert.ok(!Object.keys(loadI18n().es).some((k) => k.startsWith("carousel.")));
+});

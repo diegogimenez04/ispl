@@ -16,14 +16,6 @@ window.ISPL_I18N = {
     "hero.cta_primary": "Cuéntanos tu problema",
     "hero.cta_demos": "Ver demos",
 
-    "carousel.label": "Secciones del portafolio",
-    "carousel.controls": "Controles del portafolio",
-    "carousel.choose_section": "Elegir sección",
-    "carousel.previous": "Anterior",
-    "carousel.next": "Siguiente",
-    "carousel.pause_action": "Pausar reproducción automática",
-    "carousel.play_action": "Reanudar reproducción automática",
-
     "about.label": "Quiénes somos",
     "about.title": "Investigación aplicada a problemas reales",
     "about.summary": "Desarrollamos métodos y herramientas para mejorar sistemas productivos y logísticos mediante investigación, modelado matemático y análisis de datos.",
@@ -205,14 +197,6 @@ window.ISPL_I18N = {
     "hero.window_label": "Load optimizer · per-axle plan",
     "hero.cta_primary": "Tell us about your problem",
     "hero.cta_demos": "See the demos",
-
-    "carousel.label": "Portfolio sections",
-    "carousel.controls": "Portfolio controls",
-    "carousel.choose_section": "Choose a section",
-    "carousel.previous": "Previous",
-    "carousel.next": "Next",
-    "carousel.pause_action": "Pause automatic slide rotation",
-    "carousel.play_action": "Resume automatic slide rotation",
 
     "about.label": "Who we are",
     "about.title": "Research applied to real problems",
