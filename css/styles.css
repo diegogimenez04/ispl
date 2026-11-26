@@ -730,7 +730,7 @@ a {
 
 .capabilities-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   margin-top: 2.5rem;
 }
@@ -741,6 +741,13 @@ a {
   border: 1px solid var(--slate-200);
   border-radius: var(--radius);
   background: #f8fafb;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.capability-card:hover {
+  border-color: var(--blue-500);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .capability-icon {
@@ -1761,4 +1768,64 @@ body.modal-open {
 @media (max-width: 640px) {
   .case-featured { grid-template-columns: 1fr; gap: 1.5rem; }
   .case-table th, .case-table td { padding: 0.7rem 0.4rem; font-size: 0.88rem; }
+}
+
+/* ---------- Bento de capacidades ---------- */
+
+@media (min-width: 861px) {
+  .capability-card--wide,
+  .capabilities-grid > .capability-card:last-child { grid-column: span 2; }
+  .capability-card--wide h3 { font-size: 1.35rem; }
+}
+
+@media (max-width: 860px) {
+  .capabilities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Banda de CTA ---------- */
+
+.cta-band {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink-950);
+  color: var(--white);
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.cta-band-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.cta-band .hero-network-edges line { animation: none; }
+
+.cta-band-inner {
+  position: relative;
+  max-width: 46rem;
+  text-align: center;
+}
+
+.cta-band h2 {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  line-height: 1.15;
+  color: var(--white);
+}
+
+.cta-band p {
+  margin: 0 auto 1.8rem;
+  max-width: 36rem;
+  color: var(--blue-100);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capability-card:hover { transform: none; }
+}
+
+@media (max-width: 640px) {
+  .trust-name + .trust-name::before,
+  .trust-row img + .trust-name::before { content: none; }
+  .trust-label { flex-basis: 100%; }
 }

@@ -178,6 +178,10 @@ window.ISPL_I18N = {
     "case.r3_after": "99,1 %",
     "case.cta": "Ver la demo",
 
+    "cta.title": "¿Tienes un problema de planificación que no cierra?",
+    "cta.sub": "Lo analizamos contigo y te decimos si un modelo de optimización puede resolverlo.",
+    "cta.button": "Escríbenos",
+
     "footer.tag": "Ingeniería de Sistemas de Procesos y Logística",
     "footer.rights": "Todos los derechos reservados."
   },
@@ -360,6 +364,10 @@ window.ISPL_I18N = {
     "case.r3_before": "—",
     "case.r3_after": "99.1%",
     "case.cta": "Watch the demo",
+
+    "cta.title": "Got a planning problem that won't add up?",
+    "cta.sub": "We'll look at it with you and tell you whether an optimization model can solve it.",
+    "cta.button": "Contact us",
 
     "footer.tag": "Process Systems and Logistics Engineering",
     "footer.rights": "All rights reserved."

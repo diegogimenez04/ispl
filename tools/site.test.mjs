@@ -136,3 +136,16 @@ test("sin carrusel: no quedan restos en html, js ni css", () => {
   assert.doesNotMatch(css, /\.portfolio-/);
   assert.ok(!Object.keys(loadI18n().es).some((k) => k.startsWith("carousel.")));
 });
+
+test("cta: banda antes de contacto con link", () => {
+  const i = html.indexOf('class="cta-band"');
+  assert.ok(i > -1 && i < html.indexOf('id="contacto"'));
+  const band = html.slice(i, html.indexOf("</section>", i));
+  assert.match(band, /href="#contacto"/);
+  assert.match(band, /data-i18n="cta\.title"/);
+});
+
+test("bento: primera capacidad destacada", () => {
+  const first = html.match(/<article class="capability-card[^"]*"/)?.[0] ?? "";
+  assert.match(first, /capability-card--wide/);
+});
