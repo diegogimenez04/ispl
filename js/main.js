@@ -268,7 +268,7 @@
 
   /* ---------- Demos: reproducir al entrar en pantalla ---------- */
 
-  var demoVideos = document.querySelectorAll(".video-item video");
+  var demoVideos = document.querySelectorAll(".video-item video, .hero-window video");
   if (demoVideos.length) {
     demoVideos.forEach(function (video) {
       video.muted = true;

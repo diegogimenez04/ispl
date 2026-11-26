@@ -70,3 +70,27 @@ test("tokens nuevos definidos", () => {
     assert.ok(css.includes(t), t);
   }
 });
+
+test("hero: CTA primario a contacto y secundario a demos", () => {
+  const h = section("inicio");
+  assert.match(h, /class="btn btn-primary"[^>]*href="#contacto"|href="#contacto"[^>]*class="btn btn-primary"/);
+  assert.match(h, /href="#demos"/);
+});
+
+test("hero: video con poster, muted y playsinline", () => {
+  const v = section("inicio").match(/<video[^>]*>/)?.[0] ?? "";
+  for (const a of ["muted", "playsinline", "loop", 'poster="assets/demos/demo-optimizador-carga.jpg"']) {
+    assert.ok(v.includes(a), a);
+  }
+});
+
+test("hero: red decorativa oculta a lectores de pantalla", () => {
+  assert.match(section("inicio"), /<svg[^>]*class="hero-network"[^>]*aria-hidden="true"|<svg[^>]*aria-hidden="true"[^>]*class="hero-network"/);
+});
+
+const reducedMotionCss = () =>
+  [...css.matchAll(/@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*?)\n\}/g)].map((m) => m[1]).join("\n");
+
+test("hero: animación de red apagada con reduced-motion", () => {
+  assert.match(reducedMotionCss(), /\.hero-network[^{]*\{[^}]*animation:\s*none/);
+});
