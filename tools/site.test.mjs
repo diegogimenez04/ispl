@@ -59,3 +59,14 @@ test("index carga i18n.js antes que main.js", () => {
   const i = html.indexOf('src="js/i18n.js"');
   assert.ok(i > -1 && i < html.indexOf('src="js/main.js"'));
 });
+
+test("fuentes: Inter Tight sí, Source Serif no", () => {
+  assert.match(html, /family=Inter\+Tight:wght@600;700;800/);
+  assert.doesNotMatch(html + css, /Source.Serif/);
+});
+
+test("tokens nuevos definidos", () => {
+  for (const t of ["--ink-950: #051a22", "--radius-pill: 999px", '--font-display: "Inter Tight"']) {
+    assert.ok(css.includes(t), t);
+  }
+});
