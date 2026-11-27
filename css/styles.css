@@ -460,7 +460,7 @@ a {
   letter-spacing: 0.14em;
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--blue-600);
+  color: var(--blue-700);
   margin: 0 0 0.5rem;
 }
 
@@ -622,7 +622,7 @@ a {
 }
 
 .industry-project-index {
-  color: var(--blue-600);
+  color: var(--blue-700);
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -968,7 +968,7 @@ a {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--blue-600);
+  color: var(--blue-700);
   margin: 0 0 0.6rem;
 }
 
@@ -1132,13 +1132,13 @@ a {
 .footer-tag {
   margin: 0.2rem 0 0;
   font-size: 0.9rem;
-  color: var(--slate-500);
+  color: var(--slate-400);
 }
 
 .footer-copy {
   margin: 0;
   font-size: 0.9rem;
-  color: var(--slate-500);
+  color: var(--slate-400);
 }
 
 /* ---------- Reveal animation ---------- */

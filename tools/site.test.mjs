@@ -202,3 +202,19 @@ test("caché: CSS y JS locales llevan la misma ?v= en index y demo", () => {
   assert.ok(!versions.has(undefined), `sin ?v=: ${refs.filter((r) => !/\?v=/.test(r)).join(", ")}`);
   assert.equal(versions.size, 1, `versiones distintas: ${[...versions]}`);
 });
+
+test("videos: cada loop WebM tiene su MP4 (Safari/iOS) y el archivo existe", () => {
+  const webms = [...html.matchAll(/<source src="([^"]+)\.webm" type="video\/webm">\s*<source src="([^"]+)\.mp4" type="video\/mp4">/g)];
+  assert.equal(webms.length, (html.match(/type="video\/webm"/g) || []).length, "hay un WebM sin MP4 al lado");
+  for (const [, w, m] of webms) {
+    assert.equal(w, m);
+    assert.ok(existsSync(root + m + ".mp4"), m + ".mp4");
+  }
+});
+
+test("contraste: etiquetas chicas en teal oscuro (≥4.5:1), no en --blue-600", () => {
+  for (const sel of [".section-label", ".member-role", ".industry-project-index"]) {
+    const rule = css.match(new RegExp(`\\n${sel.replace(".", "\\.")} \\{[^}]*\\}`))?.[0] ?? "";
+    assert.match(rule, /color: var\(--blue-700\)/, sel);
+  }
+});
