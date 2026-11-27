@@ -120,8 +120,24 @@ test("proceso: 4 pasos en lista ordenada", () => {
   for (let i = 1; i <= 4; i++) assert.ok(s.includes(`data-i18n="process.s${i}_t"`), `s${i}_t`);
 });
 
-test("caso: tabla antes/después y link a la demo", () => {
-  const s = section("proyectos-industria");
+test("orden: lo de mayor impacto primero", () => {
+  const order = ['id="inicio"', 'id="resultados"', 'id="demos"', 'id="proyectos-industria"', 'id="como-trabajamos"',
+    'id="acerca"', 'id="equipo"', 'id="lineas-investigacion"', 'class="cta-band"', 'id="contacto"'];
+  const at = order.map((m) => html.indexOf(m));
+  assert.ok(!at.includes(-1), `falta: ${order[at.indexOf(-1)]}`);
+  assert.deepEqual([...at].sort((a, b) => a - b), at, "secciones fuera de orden");
+});
+
+test("caso: tabla con título accesible y sin celdas que se lean como 'guion'", () => {
+  const s = section("demos");
+  assert.match(s, /<table class="case-table">\s*<caption[^>]*data-i18n="case\.caption"/);
+  for (const td of s.match(/<td[^>]*>.*?<\/td>/g) || []) {
+    if (td.includes("—")) assert.match(td, /aria-hidden="true">—<\/span><span class="visually-hidden"/, td);
+  }
+});
+
+test("caso: tabla antes/después y link a la demo, junto a las demos", () => {
+  const s = section("demos");
   assert.match(s, /class="case-featured"/);
   const tbody = s.match(/<tbody>([\s\S]*?)<\/tbody>/)?.[1] ?? "";
   assert.equal((tbody.match(/<tr\b/g) || []).length, 3);

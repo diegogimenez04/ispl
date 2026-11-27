@@ -85,7 +85,7 @@ window.ISPL_I18N = {
     "course.instructors": "Dictado por Juan Ignacio Ramello, María Analía Rodríguez, Frank Cecilio Piedra Jimenez y Noelia Alasino.",
     "course.link": "Ver curso",
 
-    "demos.label": "Demos",
+    "cases.label": "Casos",
     "demos.title": "Así se ven las herramientas en acción",
     "demos.subtitle": "Visualizaciones reales de los modelos corriendo sobre datos de planta.",
     "demos.one_caption": "Simulador de depósito — ocupación hora a hora y alertas de quiebre.",
@@ -174,7 +174,8 @@ window.ISPL_I18N = {
     "case.r2_before": "Necesario",
     "case.r2_after": "No hace falta",
     "case.r3_k": "Ocupación promedio",
-    "case.r3_before": "—",
+    "case.r3_before_sr": "Sin dato publicado",
+    "case.caption": "Carga de camiones: antes y después del optimizador",
     "case.r3_after": "99,1 %",
     "case.cta": "Ver la demo",
 
@@ -272,7 +273,7 @@ window.ISPL_I18N = {
     "course.instructors": "Taught by Juan Ignacio Ramello, María Analía Rodríguez, Frank Cecilio Piedra Jimenez, and Noelia Alasino.",
     "course.link": "View course",
 
-    "demos.label": "Demos",
+    "cases.label": "Case studies",
     "demos.title": "See the tools in action",
     "demos.subtitle": "Real visualizations of the models running on plant data.",
     "demos.one_caption": "Warehouse simulator — hour-by-hour occupancy and stockout alerts.",
@@ -361,7 +362,8 @@ window.ISPL_I18N = {
     "case.r2_before": "Required",
     "case.r2_after": "Not needed",
     "case.r3_k": "Average utilization",
-    "case.r3_before": "—",
+    "case.r3_before_sr": "No published figure",
+    "case.caption": "Truck loading: before and after the optimizer",
     "case.r3_after": "99.1%",
     "case.cta": "Watch the demo",
 
