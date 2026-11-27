@@ -244,3 +244,16 @@ test("i18n: castellano con tuteo, sin voseo", () => {
   const voseo = /\b(intentá|escribinos|revisá|verificá|contanos|tenés|podés|querés|mirá|probá)\b/i;
   for (const [k, v] of Object.entries(es)) assert.doesNotMatch(v, voseo, k);
 });
+
+test("logo: símbolo en header, pie y favicon de index y demo", () => {
+  for (const src of [html, read("demo.html")]) {
+    assert.match(src, /<link rel="icon" type="image\/svg\+xml" href="assets\/ispl-logo\.svg">/);
+    assert.match(src, /class="brand">\s*<img class="brand-logo" src="assets\/ispl-logo\.svg"/);
+    assert.match(src, /class="footer-brand"><img class="footer-logo" src="assets\/ispl-logo-dark\.svg"/);
+  }
+  for (const f of ["assets/ispl-logo.svg", "assets/ispl-logo-dark.svg"]) {
+    const svg = read(f);
+    assert.doesNotMatch(svg, /<rect/, `${f}: sin fondo blanco`);
+    assert.doesNotMatch(svg, /<script|on\w+=/, `${f}: sin scripts`);
+  }
+});

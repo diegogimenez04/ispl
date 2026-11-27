@@ -105,19 +105,18 @@ a {
   color: var(--slate-900);
 }
 
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--blue-800), var(--blue-500));
-  color: var(--white);
-  font-weight: 800;
-  font-size: 0.72rem;
-  letter-spacing: 0.015em;
-  white-space: nowrap;
+.brand-logo {
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  color: var(--slate-900);
 }
 
 .brand-text {
@@ -1149,11 +1148,17 @@ a {
 }
 
 .footer-brand {
-  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: 1.2rem;
   color: var(--white);
   margin: 0;
 }
+
+.footer-logo { width: 32px; height: 32px; }
 
 .footer-tag {
   margin: 0.2rem 0 0;
@@ -1330,6 +1335,7 @@ a {
     flex-direction: column;
     text-align: center;
   }
+  .footer-brand { justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1547,6 +1553,7 @@ body.modal-open {
 }
 
 .demo-back {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -1909,4 +1916,18 @@ body.modal-open {
   .industry-project-grid-production {
     grid-template-columns: 1fr;
   }
+}
+
+/* demo.html en celular: el nombre junto al logo no entra con "Volver a las demos";
+   queda oculto a la vista pero sigue nombrando el link para lectores de pantalla. */
+@media (max-width: 480px) {
+  .nav:has(.demo-actions) .brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .demo-actions { gap: 0.6rem; }
 }
