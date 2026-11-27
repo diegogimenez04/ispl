@@ -229,3 +229,18 @@ test("tarjetas plegables: el padding va en el summary para que toda la tarjeta c
     assert.match(rule(summary), /padding: 1\.1rem;/, `${summary} con el padding`);
   }
 });
+
+test("i18n: el texto del HTML coincide con el castellano (buscadores y sin JS)", () => {
+  const { es } = loadI18n();
+  const decode = (s) => s.replace(/&amp;/g, "&");
+  for (const [, k, txt] of html.matchAll(/data-i18n="([^"]+)"[^>]*>([^<]*)<\//g)) {
+    if (es[k].includes("<")) continue;
+    assert.equal(decode(txt), es[k], k);
+  }
+});
+
+test("i18n: castellano con tuteo, sin voseo", () => {
+  const { es } = loadI18n();
+  const voseo = /\b(intentá|escribinos|revisá|verificá|contanos|tenés|podés|querés|mirá|probá)\b/i;
+  for (const [k, v] of Object.entries(es)) assert.doesNotMatch(v, voseo, k);
+});
