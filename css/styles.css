@@ -483,8 +483,15 @@ a {
 }
 
 .research-section .cards-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   align-items: start;
+}
+
+.research-section .card-summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 
 .research-section .card {
@@ -562,13 +569,9 @@ a {
 
 .industry-project-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   gap: 1rem;
-}
-
-.industry-project-grid-production {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .industry-project-card {
@@ -709,18 +712,13 @@ a {
 
 /* ---------- About ---------- */
 
-.about-grid {
+.about-text {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 3rem;
-  align-items: start;
-  grid-template-columns: 1fr;
-  gap: 0;
-  max-width: 850px;
-  margin-inline: auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 2.5rem;
 }
 
-.about-grid .about-lead { display: none; }
+.about-text p { margin: 0; }
 
 .capabilities-grid {
   display: grid;
@@ -758,13 +756,7 @@ a {
 .capability-card h3 { margin: 1rem 0 0.35rem; color: var(--slate-900); font-size: 1.12rem; line-height: 1.25; }
 .capability-card p { margin: 0; color: var(--slate-600); font-size: 0.9rem; }
 
-.about-lead {
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--slate-900);
-}
-
-.about-text p:not(.about-lead) {
+.about-text p {
   color: var(--slate-600);
 }
 
@@ -1274,7 +1266,7 @@ a {
 
   .hero-window { justify-self: stretch; width: 100%; }
 
-  .about-grid {
+  .about-text {
     grid-template-columns: 1fr;
   }
 
@@ -1782,11 +1774,46 @@ body.modal-open {
 @media (min-width: 861px) {
   .capability-card--wide,
   .capabilities-grid > .capability-card:last-child { grid-column: span 2; }
-  .capability-card--wide h3 { font-size: 1.35rem; }
 }
 
 @media (max-width: 860px) {
   .capabilities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Cursos (dentro de Investigación) ---------- */
+
+.courses-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 2rem 3rem;
+  align-items: start;
+  margin-top: 3.5rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--slate-200);
+}
+
+.courses-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  color: var(--slate-900);
+}
+
+.courses-head p:last-child { margin: 0; color: var(--slate-600); }
+
+.course-card .card-icon { margin-bottom: 1rem; }
+
+.course-card h4 {
+  margin: 0 0 0.6rem;
+  font-size: 1.1rem;
+  line-height: 1.35;
+  color: var(--blue-900);
+}
+
+.course-card:hover { transform: none; box-shadow: var(--shadow-sm); border-color: var(--slate-200); }
+.course-card:hover .card-icon { background: var(--slate-100); border-color: var(--slate-200); }
+
+@media (max-width: 860px) {
+  .courses-block { grid-template-columns: 1fr; margin-top: 2.5rem; padding-top: 2rem; }
 }
 
 /* ---------- Banda de CTA ---------- */
@@ -1839,6 +1866,7 @@ body.modal-open {
 
 /* Va al final: tiene que ganarle a la regla de 2 columnas de ≤860 px. */
 @media (max-width: 480px) {
+  .capabilities-grid { grid-template-columns: 1fr; }
   .industry-project-grid,
   .industry-project-grid-production {
     grid-template-columns: 1fr;
