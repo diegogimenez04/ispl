@@ -218,3 +218,14 @@ test("contraste: etiquetas chicas en teal oscuro (≥4.5:1), no en --blue-600", 
     assert.match(rule, /color: var\(--blue-700\)/, sel);
   }
 });
+
+test("tarjetas plegables: el padding va en el summary para que toda la tarjeta cerrada sea clickeable", () => {
+  const rule = (sel) => css.match(new RegExp(`\\n${sel.replace(/[.[\]]/g, "\\$&")} \\{[^}]*\\}`))?.[0] ?? "";
+  for (const [card, summary] of [
+    [".research-section details.card", ".research-section .card-summary"],
+    [".card.industry-project-card", ".industry-project-summary"],
+  ]) {
+    assert.match(rule(card), /padding: 0;/, `${card} sin padding`);
+    assert.match(rule(summary), /padding: 1\.1rem;/, `${summary} con el padding`);
+  }
+});
