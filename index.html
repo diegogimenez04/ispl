@@ -6,7 +6,7 @@
   <meta name="description" content="ISP&L: grupo de investigación que desarrolla modelos matemáticos, herramientas digitales y soluciones basadas en datos para producción y logística.">
   <title>ISP&amp;L — Ingeniería de Sistemas de Procesos y Logística</title>
   <link rel="icon" type="image/svg+xml" href="assets/ispl-logo.svg">
-  <link rel="stylesheet" href="css/styles.css?v=202611270331">
+  <link rel="stylesheet" href="css/styles.css?v=202611271956">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
@@ -32,7 +32,7 @@
         <li><a href="#como-trabajamos" data-i18n="nav.process">Cómo trabajamos</a></li>
         <li><a href="#acerca" data-i18n="nav.about">Nosotros</a></li>
         <li><a href="#lineas-investigacion" data-i18n="nav.investigation">Investigación</a></li>
-        <li><a href="#contacto" data-i18n="nav.contact">Contacto</a></li>
+        <li><a href="#contacto" class="nav-cta" data-i18n="nav.contact">Hablemos</a></li>
         <li class="lang-switch">
           <button class="lang-btn active" data-lang="es" aria-label="Español">ES</button>
           <span class="lang-divider" aria-hidden="true">/</span>
@@ -52,9 +52,10 @@
           <p class="hero-eyebrow" data-i18n="hero.eyebrow">CONICET · UNC · IPQA</p>
           <h1 data-i18n="hero.title">Decisiones óptimas para <span>producción y logística</span></h1>
           <p class="hero-sub" data-i18n="hero.tagline">Modelos matemáticos, datos e inteligencia artificial convertidos en herramientas que planifican tu producción y tu logística.</p>
+          <p class="hero-thesis" data-i18n="hero.thesis">El aprendizaje automático anticipa lo que va a pasar. La optimización decide qué hacer.</p>
           <div class="hero-actions">
             <a href="#contacto" class="btn btn-primary" data-i18n="hero.cta_primary">Cuéntanos tu problema</a>
-            <a href="#demos" class="btn btn-outline" data-i18n="hero.cta_demos">Ver casos</a>
+            <a href="demo.html" class="btn btn-outline" data-i18n="hero.cta_demos">Ver demo (3 min)</a>
           </div>
         </div>
         <figure class="hero-window">
@@ -79,9 +80,11 @@
         </ul>
         <div class="trust-row">
           <span class="trust-label" data-i18n="metrics.trust">Respaldo institucional</span>
-          <img src="assets/ipqa-dark-crop.png" width="600" height="240" loading="lazy" data-i18n-alt="metrics.ipqa_alt" alt="Logo del IPQA">
-          <span class="trust-name">CONICET</span>
-          <span class="trust-name" data-i18n="metrics.unc">Universidad Nacional de Córdoba</span>
+          <ul class="trust-list">
+            <li class="trust-item"><img src="assets/ipqa-dark-crop.png" width="600" height="240" loading="lazy" data-i18n-alt="metrics.ipqa_alt" alt="Logo del IPQA"></li>
+            <li class="trust-item trust-wordmark">CONICET</li>
+            <li class="trust-item trust-wordmark" data-i18n="metrics.unc">Universidad Nacional de Córdoba</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -444,7 +447,7 @@
     </div>
   </div>
 
-  <script src="js/i18n.js?v=202611270331"></script>
-  <script src="js/main.js?v=202611270331"></script>
+  <script src="js/i18n.js?v=202611271956"></script>
+  <script src="js/main.js?v=202611271956"></script>
 </body>
 </html>

@@ -71,10 +71,24 @@ test("tokens nuevos definidos", () => {
   }
 });
 
-test("hero: CTA primario a contacto y secundario a demos", () => {
+test("hero: CTA primario a contacto y secundario al demo", () => {
   const h = section("inicio");
   assert.match(h, /class="btn btn-primary"[^>]*href="#contacto"|href="#contacto"[^>]*class="btn btn-primary"/);
-  assert.match(h, /href="#demos"/);
+  assert.match(h, /href="demo\.html"[^>]*data-i18n="hero\.cta_demos"/);
+});
+
+test("hero: tesis aprendizaje automático / optimización con clave i18n", () => {
+  assert.match(section("inicio"), /class="hero-thesis" data-i18n="hero\.thesis"/);
+});
+
+test("header: contacto como botón", () => {
+  assert.match(html, /<a href="#contacto" class="nav-cta" data-i18n="nav\.contact">/);
+  assert.match(css, /\.nav-menu a\.nav-cta\s*\{[^}]*background/);
+});
+
+test("métricas: grilla con divisores y cifras en color de marca", () => {
+  assert.match(css, /\.metric \+ \.metric\s*\{[^}]*border-left/);
+  assert.match(css, /\.metric-value\s*\{[^}]*color:\s*var\(--blue-700\)/);
 });
 
 test("hero: video con poster, muted y playsinline", () => {
