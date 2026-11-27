@@ -1,12 +1,12 @@
 // Traducciones del sitio (es / en). Las usa js/main.js.
 window.ISPL_I18N = {
   es: {
-    "nav.home": "Inicio",
-    "nav.about": "Acerca de",
-    "nav.investigation": "Investigación",
+    "nav.results": "Resultados",
+    "nav.cases": "Casos",
     "nav.industry": "Industria",
-    "nav.courses": "Cursos",
-    "nav.team": "Equipo",
+    "nav.process": "Cómo trabajamos",
+    "nav.about": "Nosotros",
+    "nav.investigation": "Investigación",
     "nav.contact": "Contacto",
 
     "hero.eyebrow": "CONICET · UNC · IPQA",
@@ -188,12 +188,12 @@ window.ISPL_I18N = {
   },
 
   en: {
-    "nav.home": "Home",
-    "nav.about": "About",
-    "nav.investigation": "Research",
+    "nav.results": "Results",
+    "nav.cases": "Cases",
     "nav.industry": "Industry",
-    "nav.courses": "Courses",
-    "nav.team": "Team",
+    "nav.process": "How we work",
+    "nav.about": "About us",
+    "nav.investigation": "Research",
     "nav.contact": "Contact",
 
     "hero.eyebrow": "CONICET · UNC · IPQA",

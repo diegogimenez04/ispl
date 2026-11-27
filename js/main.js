@@ -92,12 +92,15 @@
   if ("IntersectionObserver" in window) {
     var sections = document.querySelectorAll("main section[id]");
     var navLinks = document.querySelectorAll(".nav-menu a[href^='#']");
+    // Secciones sin link propio: se marca el link de la sección a la que pertenecen.
+    var navParent = { equipo: "acerca", cursos: "lineas-investigacion" };
 
     var sectionObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
+          var id = navParent[entry.target.id] || entry.target.id;
           navLinks.forEach(function (link) {
-            link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+            link.classList.toggle("active", link.getAttribute("href") === "#" + id);
           });
         }
       });
