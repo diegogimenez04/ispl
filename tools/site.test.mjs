@@ -237,7 +237,6 @@ test("tarjetas plegables: el padding va en el summary para que toda la tarjeta c
   const rule = (sel) => css.match(new RegExp(`\\n${sel.replace(/[.[\]]/g, "\\$&")} \\{[^}]*\\}`))?.[0] ?? "";
   for (const [card, summary] of [
     [".research-section details.card", ".research-section .card-summary"],
-    [".card.industry-project-card", ".industry-project-summary"],
   ]) {
     assert.match(rule(card), /padding: 0;/, `${card} sin padding`);
     assert.match(rule(summary), /padding: 1\.1rem;/, `${summary} con el padding`);
@@ -270,4 +269,41 @@ test("logo: símbolo en header, pie y favicon de index y demo", () => {
     assert.doesNotMatch(svg, /<rect/, `${f}: sin fondo blanco`);
     assert.doesNotMatch(svg, /<script|on\w+=/, `${f}: sin scripts`);
   }
+});
+
+test("industria: los 7 proyectos se leen abiertos, sin acordeón", () => {
+  const sec = section("proyectos-industria");
+  assert.equal((sec.match(/<article class="card industry-project-card/g) || []).length, 7);
+  assert.ok(!sec.includes("<details"), "sin <details>");
+});
+
+test("por qué ISP&L: tres puntos traducibles", () => {
+  const sec = section("acerca");
+  for (const i of [1, 2, 3]) {
+    assert.ok(sec.includes(`data-i18n="why.t${i}"`), `t${i}`);
+    assert.ok(sec.includes(`data-i18n="why.d${i}"`), `d${i}`);
+  }
+});
+
+test("casos: sección oscura", () => {
+  assert.match(html, /<section class="section section-dark" id="demos">/);
+  assert.match(css, /\.section-dark\s*\{[^}]*var\(--ink-950\)/);
+});
+
+test("títulos de sección en peso 500, igual que el hero", () => {
+  assert.match(css, /\.section-title\s*\{[^}]*font-weight:\s*500/);
+  assert.match(css, /\.hero h1\s*\{[^}]*font-weight:\s*500/);
+});
+
+test("pie: navegación, correo y respaldo institucional", () => {
+  const f = html.slice(html.indexOf('<footer class="site-footer">'), html.indexOf("</footer>"));
+  assert.match(f, /href="#demos"/);
+  assert.match(f, /mailto:ispylogistica@gmail\.com/);
+  assert.match(f, /CONICET/);
+});
+
+test("cifras: cuentan al aparecer y no con reduced-motion", () => {
+  const js = read("js/main.js");
+  assert.match(js, /function countUp/);
+  assert.match(js, /reduceMotionCount[\s\S]*!reduceMotionCount/);
 });

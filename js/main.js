@@ -133,6 +133,51 @@
     });
   }
 
+  /* ---------- Cifras que cuentan al aparecer ---------- */
+
+  // Solo anima el número: el texto de cada idioma lo sigue poniendo applyLang.
+  // Si se cambia de idioma a mitad de camino, la animación se corta sola.
+  var reduceMotionCount = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var metricValues = document.querySelectorAll(".metric-value");
+
+  function countUp(el) {
+    var original = el.textContent;
+    var match = original.match(/(\d+)(?:([.,])(\d+))?/);
+    if (!match) return;
+    var target = parseFloat(match[1] + (match[3] ? "." + match[3] : ""));
+    var decimals = match[3] ? match[3].length : 0;
+    var before = original.slice(0, match.index);
+    var after = original.slice(match.index + match[0].length);
+    var sep = match[2] || ".";
+    var duration = 1200;
+    var start = null;
+    var written = null;
+
+    function frame(now) {
+      if (written !== null && el.textContent !== written) return;
+      if (start === null) start = now;
+      var t = Math.min((now - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      var value = (target * eased).toFixed(decimals).replace(".", sep);
+      written = t < 1 ? before + value + after : original;
+      el.textContent = written;
+      if (t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  if (metricValues.length && !reduceMotionCount && "IntersectionObserver" in window && window.requestAnimationFrame) {
+    var countObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          countUp(entry.target);
+          countObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.6 });
+    metricValues.forEach(function (el) { countObserver.observe(el); });
+  }
+
   /* ---------- Footer year ---------- */
 
   var yearEl = document.getElementById("year");

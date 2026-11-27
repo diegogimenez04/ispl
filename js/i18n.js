@@ -17,11 +17,15 @@ window.ISPL_I18N = {
     "hero.cta_demos": "Ver demo (3 min)",
     "hero.thesis": "El aprendizaje automático anticipa lo que va a pasar. La optimización decide qué hacer.",
 
-    "about.label": "Quiénes somos",
+    "about.label": "Por qué ISP&L",
     "about.title": "Investigación aplicada a problemas reales",
     "about.summary": "Somos un grupo del IPQA (CONICET–UNC) que lleva la investigación operativa a las decisiones diarias de producción y logística.",
-    "about.p1": "Relevamos cómo funciona cada operación y la representamos en un modelo matemático. Con ese modelo se comparan alternativas antes de ejecutarlas.",
-    "about.p2": "Sumamos inteligencia artificial para mejorar predicciones, tiempos de cálculo e interpretabilidad. Trabajamos con herramientas open source, en tus servidores o en la nube, sin licencias costosas.",
+    "why.t1": "Investigación de punta",
+    "why.d1": "Los modelos que llevamos a tu operación salen de nuestra propia línea de investigación, con el respaldo del CONICET y la Universidad Nacional de Córdoba.",
+    "why.t2": "Herramientas que se usan en planta",
+    "why.d2": "Entregamos herramientas open source, en tus servidores o en la nube, conectadas a tus sistemas y sin licencias costosas.",
+    "why.t3": "Más de 15 años en optimización",
+    "why.d3": "Experiencia en optimización matemática e investigación operativa aplicada a producción y logística, sumada a inteligencia artificial para mejorar predicciones y tiempos de cálculo.",
     "cap.optimization": "Optimización",
     "cap.optimization_desc": "Modelos matemáticos que encuentran el mejor plan posible con tus restricciones.",
     "cap.data": "Datos e inteligencia artificial",
@@ -169,6 +173,8 @@ window.ISPL_I18N = {
     "cta.button": "Hablemos",
 
     "footer.tag": "Ingeniería de Sistemas de Procesos y Logística",
+
+    "footer.nav_title": "El sitio",
     "footer.rights": "Todos los derechos reservados."
   },
 
@@ -189,11 +195,15 @@ window.ISPL_I18N = {
     "hero.cta_demos": "Watch the demo (3 min)",
     "hero.thesis": "Machine learning anticipates what will happen. Optimization decides what to do.",
 
-    "about.label": "Who we are",
+    "about.label": "Why ISP&L",
     "about.title": "Research applied to real problems",
     "about.summary": "We are an IPQA group (CONICET–UNC) that brings operations research to everyday production and logistics decisions.",
-    "about.p1": "We map how each operation works and represent it in a mathematical model. With that model, alternatives can be compared before they are executed.",
-    "about.p2": "We add artificial intelligence to improve predictions, solve times and interpretability. We build with open-source tools, on your servers or in the cloud, with no costly licenses.",
+    "why.t1": "Cutting-edge research",
+    "why.d1": "The models we bring to your operation come from our own research, backed by CONICET and the National University of Córdoba.",
+    "why.t2": "Tools that run on the plant floor",
+    "why.d2": "We deliver open-source tools, on your servers or in the cloud, connected to your systems and with no costly licenses.",
+    "why.t3": "15+ years in optimization",
+    "why.d3": "Experience in mathematical optimization and operations research applied to production and logistics, combined with AI to improve predictions and solve times.",
     "cap.optimization": "Optimization",
     "cap.optimization_desc": "Mathematical models that find the best possible plan within your constraints.",
     "cap.data": "Data and artificial intelligence",
@@ -342,6 +352,8 @@ window.ISPL_I18N = {
     "cta.button": "Let's talk",
 
     "footer.tag": "Process Systems and Logistics Engineering",
+
+    "footer.nav_title": "Site",
     "footer.rights": "All rights reserved."
   }
 };
